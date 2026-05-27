@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mala Maf Kar Na Ga ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3, #ffe3e8);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto; /* स्क्रीन पेक्षा जास्त मोठा मजकूर असल्यास स्क्रोल होईल */
+        }
+
+        /* --- कॉमन कार्ड स्टाईल --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 500px;
+            width: 100%;
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.12);
+            text-align: center;
+            border: 2px solid #ffccd5;
+            position: relative;
+            z-index: 10;
+            margin: auto;
+        }
+
+        /* --- १. वेलकम पेज स्टाईल --- */
+        #welcome-screen {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .envelope-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            animation: float 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        .welcome-title {
+            font-family: 'Caveat', cursive;
+            font-size: 38px;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+        }
+
+        .welcome-desc {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* --- २. मुख्य sorry पेज --- */
+        #main-sorry-container {
+            display: none;
+        }
+
+        .main-heart {
+            font-size: 60px;
+            color: #ff4d6d;
+            display: inline-block;
+            animation: pulse 1.5s infinite ease-in-out;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 48px;
+            color: #ff4d6d;
+            margin-bottom: 5px;
+        }
+
+        .sub-title {
+            font-size: 13px;
+            color: #a3a3a3;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .letter-box {
+            background: #fff5f7;
+            border: 2px dashed #ffb3c1;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .letter-box p {
+            font-size: 15px;
+            color: #4a4a4a;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .letter-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .memories-box {
+            background: #fff0f3;
+            border-radius: 15px;
+            padding: 12px;
+            font-size: 13px;
+            color: #ff4d6d;
+            font-weight: 500;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid #ffccd5;
+        }
+
+        .highlight {
+            color: #ff4d6d;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            height: 60px; 
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            outline: none;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(45, 106, 79, 0.3);
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(45, 106, 79, 0.5);
+        }
+
+        .btn-no {
+            background: #f0f0f0;
+            color: #666;
+            z-index: 5;
+            position: relative;
+        }
+
+        /* --- ३. नवीन 'Surprise/Special' पेज स्टाईल --- */
+        #special-page {
+            display: none;
+            text-align: left;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .special-header {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 42px;
+            color: #2d6a4f;
+            margin-bottom: 20px;
+        }
+
+        /* टाईपरायटर इफेक्टसाठी स्टाईल */
+        .typewriter-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.7;
+            min-height: 80px;
+            margin-bottom: 25px;
+            background: #f4faf7;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #40916c;
+            word-wrap: break-word;
+        }
+
+        .promises-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .promises-list li {
+            font-size: 14px;
+            color: #4a4a4a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        .promises-list li span {
+            font-weight: 600;
+            color: #2d6a4f;
+            white-space: nowrap;
+        }
+
+        .gift-section {
+            text-align: center;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px dashed #2d6a4f;
+            margin-top: 15px;
+        }
+
+        .gift-title {
+            font-weight: 600;
+            color: #2d6a4f;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        /* --- ४. फ्लोटिंग हार्ट्स स्टाईल --- */
+        .heart-particle {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            bottom: -50px;
+            opacity: 0.7;
+            animation: moveUp 5s linear infinite;
+            z-index: 1;
+        }
+
+        /* --- अ‍ॅनिमेशन्स --- */
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen" class="card">
+        <div class="envelope-icon" onclick="showSorryPage()">✉️❤️</div>
+        <h2 class="welcome-title">Hey, ऐक ना...</h2>
+        <p class="welcome-desc">तुझ्यासाठी इथे एक अत्यंत खास आणि वैयक्तिक मेसेज आहे. <br> प्लीज खालच्या बटनेवर क्लिक करून तो उघडून बघ!</p>
+        <button class="btn-open" onclick="showSorryPage()">Open Message ✨</button>
+    </div>
+
+    <div id="main-sorry-container" class="card">
+        <div class="main-heart">❤️</div>
+        <h1>I Am So Sorry...</h1>
+        <div class="sub-title">फक्त तुझ्यासाठी एक छोटी विनंती</div>
+
+        <div class="letter-box">
+            <p>Hey, तुला माहित आहे ना माझं तुझ्यावर किती प्रेम आहे? माझ्या चुकीमुळे तुला त्रास झाला, तुझं ते गोड हसू गायब झालं, याचं मला मनापासून खूप वाईट वाटत आहे. 😔</p>
+            
+            <p>मी मुद्दामहून काहीच नाही केलं. रागाच्या भरात माझ्याकडून चूक झाली. पण <span class="highlight">तुझ्याशिवाय माझं कोणीच नाही</span>. तू कितीही रागावलेली असली, तरी मला फक्त तुझीच सोबत हवीय.</p>
+            
+            <p>मला परत एकदा तो जुना हसरा चेहरा पाहायचाय. प्लीज हा रुसवा सोड ना आता... मी तुला <span class="highlight">Promise</span> करतो की अशी चूक परत कधीच करणार नाही.</p>
+            
+            <p>मला माफ करशील ना? I Love You So Much! ❤️</p>
+        </div>
+
+        <div class="memories-box">
+            ✨ <span>मला अजूनही आपली ती पहिली भेट आणि तुझं ते सुंदर हसणं आठवतंय! 💖</span>
+        </div>
+
+        <div class="btn-group" id="actions">
+            <button class="btn btn-yes" onclick="goToSpecialPage()">हो, माफ केलं! 🥰</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">नाही 😤</button>
+        </div>
+    </div>
+
+    <div id="special-page" class="card">
+        <div class="special-header">Yaaayyy! Thank You! 💖</div>
+        
+        <div class="typewriter-text" id="typewriter"></div>
+
+        <h3 style="color: #2d6a4f; margin-bottom: 12px; font-size: 16px;">माझे तुला आयुष्यभरासाठीचे Promises:</h3>
+        <ul class="promises-list">
+            <li><span>Our Rules 📜:</span> १. तू नेहमी हसत राहायचं, रडवायची जबाबदारी माझी नाही (आणि पुन्हा रडू देणार नाही).</li>
+            <li><span>Priority 🌟:</span> २. कितीही मोठं भांडण झालं तरी रात्री झोपण्यापूर्वी आपण ते मिटवून टाकू.</li>
+            <li><span>Care 🤝:</span> ३. प्रत्येक सुख-दुःखात तुझा हात नेहमी माझ्या हातात असेल.</li>
+        </ul>
+
+        <div class="gift-section">
+            <div class="gift-title">🎁 तुझा व्हर्च्युअल ट्रीटी पक्का!</div>
+            <p style="font-size: 13px; color: #1b4332; line-height: 1.5;">आता लगेच एक छानसं स्माईल कर आणि मला एक गोड मेसेज पाठव. आपण लवकरच भेटून छान कॉफी आणि चॉकलेट ट्रीट घेऊया! ☕✨</p>
+        </div>
+    </div>
+
+    <script>
+        function showSorryPage() {
+            document.getElementById("welcome-screen").style.display = "none";
+            const mainContainer = document.getElementById("main-sorry-container");
+            mainContainer.style.display = "block";
+            mainContainer.style.animation = "fadeIn 1s ease-in-out";
+            
+            startFloatingHearts();
+        }
+
+        function startFloatingHearts() {
+            const heartStyles = ['❤️', '💖', '💗', '💓', '💕'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerText = heartStyles[Math.floor(Math.random() * heartStyles.length)];
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 15 + 15 + 'px'; 
+                
+                const duration = Math.random() * 3 + 3; 
+                heart.style.animationDuration = duration + 's';
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+                
+            }, 300);
+        }
+
+        const funnyTexts = [
+            "करून तर बघ! 😉",
+            "असं नको करू ना! 🥺",
+            "विचार कर परत! 🤔",
+            "एक कडक स्माईल प्लीज! 😃",
+            "नो ऑप्शन, फक्त 'HO' म्हण! 😂",
+            "असं वागायचं नसतं! 😜"
+        ];
+        let textIndex = 0;
+
+        function moveNoButton() {
+            const noBtn = document.getElementById("noBtn");
+            noBtn.innerText = funnyTexts[textIndex];
+            textIndex = (textIndex + 1) % funnyTexts.length;
+            
+            const container = document.querySelector('.btn-group');
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - noBtn.offsetWidth;
+            const maxY = 40; 
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY) - 20;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            const yesBtn = document.querySelector('.btn-yes');
+            let currentScale = yesBtn.style.transform ? parseFloat(yesBtn.style.transform.replace('scale(', '')) : 1;
+            if(currentScale < 1.4) {
+                yesBtn.style.transform = `scale(${currentScale + 0.05})`;
+            }
+        }
+
+        const specialMessage = "तुझ्या या एका 'हो' मुळे माझ्या चेहऱ्यावर जे हसू आलंय ना, ते मी शब्दात सांगू शकत नाही. थँक यू सो मच मला माफ केल्याबद्दल! मला माहित आहे की मी परफेक्ट नाही, पण मी तुझ्यासाठी स्वतःला नेहमी चांगलं बनवण्याचा प्रयत्न करेन. तू माझ्या आयुष्यातली सर्वात सुंदर गोष्ट आहेस... ❤️";
+        
+        function typeWriter(text, i, fnCallback) {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML = text.substring(0, i+1) + '<span aria-hidden="true" style="color: #40916c;">|</span>';
+                setTimeout(function() {
+                    typeWriter(text, i + 1, fnCallback)
+                }, 40);
+            } else if (typeof fnCallback == 'function') {
+                document.getElementById("typewriter").innerHTML = text;
+                fnCallback();
+            }
+        }
+
+        function goToSpecialPage() {
+            document.getElementById("main-sorry-container").style.display = "none";
+            document.getElementById("special-page").style.display = "block";
+            
+            triggerConfetti();
+
+            typeWriter(specialMessage, 0, function() {
+                console.log("Typing complete!");
+            });
+        }
+
+        function triggerConfetti() {
+            var duration = 4 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#2d6a4f', '#40916c', '#ff4d6d', '#ffccd5']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#2d6a4f', '#40916c', '#ff4d6d', '#ffccd5']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
+
+```
